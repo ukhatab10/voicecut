@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HS6JHFF6B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HS6JHFF6B9');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -547,6 +555,137 @@ body[data-help="ur"] .help-group li{grid-template-columns:minmax(0,1fr) minmax(0
 @keyframes ovFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes ovSlideUp{from{translate:0 16px;opacity:0}to{translate:0 0;opacity:1}}
 @keyframes ovPop{0%{scale:.4;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+
+/* =========================================================
+   DESIGN POLISH PASS (CSS only — no markup or JS changes)
+   Standing rules kept: English UI, dark + white only,
+   CapCut-style shell (preview / timeline / sheets / toolbar).
+   ========================================================= */
+:root{
+  --text-muted:rgba(255,255,255,.74);
+  --text-faint:rgba(255,255,255,.66);
+  --focus-ring:#ffffff;
+  --target:44px;
+  --surface-inset:#121212;
+  --surface-sheet:#141414;
+}
+html,body{overflow-x:clip}
+body{text-wrap:pretty}
+h1,h2,h3,.dropzone h2{text-wrap:balance}
+
+/* Labels: sentence case, untracked, readable size.
+   (Content was already sentence case; CSS was forcing caps.) */
+.brand p,.status-pill,.panel-title,.panel-tag,
+.field label,.label,.switch,.seg button,
+.file-meta span b,.stage-empty,.stage-badge,
+.kv .k,.mic-label,.transcript-label,.cmd-feedback .tag,
+.heard-label,.chip,.help-group h3,.footer,
+.header-export,.tool-btn,.progress-text,.ratio-guide span{
+  text-transform:none;
+  letter-spacing:normal;
+}
+.brand p{font-size:12px;opacity:1;color:var(--text-muted)}
+.panel-title{font-size:14px}
+.panel-tag{font-size:12px;opacity:1;color:var(--text-muted)}
+.field label,.label{font-size:12.5px;opacity:1;color:var(--text-muted)}
+.field label output,.label output{color:var(--paper)}
+.status-pill{font-size:12px}
+.switch{font-size:12.5px}
+.seg button{font-size:12.5px}
+.chip{font-size:12.5px}
+.kv .k{font-size:12px;opacity:1;color:var(--text-muted)}
+.mic-label{font-size:13px}
+.mic-hint{font-size:12px;opacity:1;color:var(--text-muted)}
+.transcript-label{font-size:11px;opacity:1;color:var(--text-muted)}
+.heard-label{font-size:12px;opacity:1;color:var(--text-muted)}
+.help-group h3{font-size:13px}
+.footer{font-size:12px;opacity:1;color:var(--text-muted)}
+.stage-badge{font-size:11.5px}
+.file-meta span b{opacity:1;color:var(--text-muted)}
+
+/* Contrast: lift low-opacity text toward white (still dark+white).
+   Disabled controls keep their dimmed state on purpose. */
+.dropzone p{opacity:1;color:var(--text-muted);font-size:13.5px}
+.input::placeholder,.textarea::placeholder{opacity:1;color:var(--text-faint)}
+.transcript .interim{opacity:1;color:var(--text-muted)}
+.transcript .placeholder{opacity:1;color:var(--text-faint);font-size:13px}
+.history li .t{opacity:1;color:var(--text-faint)}
+.history li.miss{opacity:1;color:var(--text-faint)}
+.help-group li .does,.help-group li .ro{opacity:1;color:var(--text-muted)}
+.help-empty{opacity:1;color:var(--text-muted)}
+.overlay-list li .meta{opacity:1;color:var(--text-muted)}
+.overlay-list:empty::after{opacity:1;color:var(--text-muted)}
+.export-meta{opacity:1;color:var(--text-muted)}
+.export-log{opacity:1;color:var(--text-muted)}
+.music-name{opacity:1;color:var(--text-muted)}
+.warn-note{opacity:1;color:var(--text-muted);font-size:12.5px}
+.tl-ruler{opacity:1;color:var(--text-faint);font-size:10.5px}
+.stage-empty span{opacity:1;color:var(--text-muted)}
+.timecode .sep{opacity:1;color:var(--text-faint)}
+.tool-btn{opacity:1;color:var(--text-muted)}
+.tool-btn:hover{color:var(--paper)}
+.tool-btn.is-active{color:var(--ink)}
+
+/* Touch targets: 44px minimum where the CapCut layout allows */
+.btn{min-height:var(--target);padding:10px 16px}
+.btn-sm{min-height:var(--target);padding:10px 14px;font-size:12.5px}
+.btn-icon{width:var(--target);height:var(--target);padding:10px}
+.header-export{min-height:var(--target)}
+.input,.select{min-height:var(--target);padding:10px 12px}
+.textarea{min-height:76px}
+.chip{min-height:var(--target);padding:10px 15px}
+.seg button{min-height:var(--target);padding:10px 15px}
+.switch{min-height:var(--target)}
+.tool-btn{min-height:56px}
+input[type=range]{height:36px}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px}
+/* Timeline handles stay visually slim; widen only the grab area */
+.tl-handle::before{content:"";position:absolute;top:0;bottom:0;left:-11px;right:-11px}
+
+/* Focus: always a clear white outline, including form fields
+   and the keyboard-focusable timeline / dropzone */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.input:focus-visible,.select:focus-visible,.textarea:focus-visible,
+.dropzone:focus-visible,.tl-track:focus-visible,.tl-handle:focus-visible,
+.tool-btn:focus-visible,.chip:focus-visible,.seg button:focus-visible{
+  outline:2px solid var(--focus-ring);outline-offset:2px;
+}
+input[type=range]:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px}
+
+/* Motion: transform/opacity only, no catch-all transitions.
+   Meter/progress values are set by JS each frame, so they need
+   no CSS transition on height/width at all. */
+.btn{transition:transform .12s ease,opacity .15s ease}
+.input,.select,.textarea{transition:none}
+.switch .track{transition:none}
+.seg button,.chip,.dropzone{transition:opacity .15s ease}
+.mic-btn{transition:transform .15s ease,opacity .15s ease}
+.tool-btn{transition:opacity .15s ease,transform .12s ease}
+.meter i{transition:none}
+.progress-fill{transition:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .mic-wrap.is-listening .mic-ring,
+  .status-pill.is-busy .dot,
+  .progress.is-active .progress-fill,
+  .cmd-feedback.flash,
+  .timeline-strip.timeline-flash{animation:none !important}
+  .btn:active:not(:disabled),.mic-btn:hover,.mic-btn:active{transform:none}
+}
+
+@media (max-width:560px){
+  .tool-btn{font-size:10px;min-height:54px}
+  .brand p{font-size:11.5px}
+  .seg button{padding:10px 11px}
+}
 </style>
 </head>
 
