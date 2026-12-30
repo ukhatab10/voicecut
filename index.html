@@ -2705,6 +2705,12 @@ const R = (src, flags = '') => {
 };
 function normalizeText(raw) {
   let s = normChars(String(raw).toLowerCase());
+  /* aspect ratios ("9:16") must not be read as timestamps (9m16s = 556s):
+     protect them when the whole command is a ratio or mentions ratio/aspect,
+     so "go to 9:16" still seeks to 9 minutes 16 seconds. */
+  if (/^\s*(?:please\s+)?(?:9\s*:\s*16|16\s*:\s*9|1\s*:\s*1|4\s*:\s*5)\s*$/.test(s) || /\b(?:ratio|aspect)\b/.test(s)) {
+    s = s.replace(/\b(9|16|1|4)\s*:\s*(16|9|1|5)\b/g, '$1 $2');
+  }
   s = s.replace(/(\d+):(\d{1,2})(?::(\d{1,2}))?/g, (m, a, b, c) => String(c !== undefined ? +a * 3600 + +b * 60 + +c : +a * 60 + +b));
   s = s.replace(/(\d)\s*[-–—]\s*(\d)/g, '$1 to $2');
   s = s.replace(/['’`]/g, '').replace(/[،۔؟!?,;:"“”«»()\[\]{}…%]/g, ' ');
